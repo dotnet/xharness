@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<pre id="tests_done">0</pre>
+<script>
+console.log("before path");
+console.log(String.raw`path D:\pavel\x`);
+console.log(String.raw`at Foo.Bar() in D:\runtime\tests\FooTests.cs:line 25`);
+console.log(JSON.stringify({ method: "console.log", payload: String.raw`JSON path D:\pavel\x` }));
+console.log("after path");
+console.log("WASM EXIT 0");
+</script>
