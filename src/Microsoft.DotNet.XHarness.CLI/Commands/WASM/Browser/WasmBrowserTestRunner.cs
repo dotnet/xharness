@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.WebSockets;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
@@ -29,10 +28,6 @@ internal class WasmBrowserTestRunner
     private readonly ILogger _logger;
     private readonly IEnumerable<string> _passThroughArguments;
     private readonly WasmTestMessagesProcessor _messagesProcessor;
-
-    // Messages from selenium prepend the url, and location where the message originated
-    // Eg. `foo` becomes `http://localhost:8000/xyz.js 0:12 "foo"
-    static readonly Regex s_consoleLogRegex = new(@"^\s*[a-z]*://[^\s]+\s+\d+:\d+\s+""(.*)""\s*$", RegexOptions.Compiled);
 
     public WasmBrowserTestRunner(WasmTestBrowserCommandArguments arguments, IEnumerable<string> passThroughArguments,
                                         WasmTestMessagesProcessor messagesProcessor, ILogger logger)
@@ -78,10 +73,8 @@ internal class WasmBrowserTestRunner
 
                 void Console_MessageAdded(object? sender, OpenQA.Selenium.DevTools.Console.MessageAddedEventArgs e)
                 {
-                    var text = e.Message.Text;
-                    var match = s_consoleLogRegex.Match(Regex.Unescape(text));
-                    string msg = match.Success ? match.Groups[1].Value : text;
-                    _messagesProcessor.Invoke(msg);
+                    // DevTools already supplies the decoded console text.
+                    _messagesProcessor.Invoke(e.Message.Text);
                 }
             }
 
