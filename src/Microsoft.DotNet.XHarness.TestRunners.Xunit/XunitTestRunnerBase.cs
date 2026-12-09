@@ -17,6 +17,11 @@ public abstract class XunitTestRunnerBase : TestRunner
     {
     }
 
+    // Matches xunit.console's "    <test> [FAIL]" layout so Known Build Error patterns match the same
+    // test regardless of which runner produced the Helix console log.
+    internal static string FormatResultLine(string testDisplayName, string result, string threadId = "")
+        => $"    {testDisplayName} [{result}]{threadId}";
+
     public override void SkipTests(IEnumerable<string> tests)
     {
         if (tests.Any())
