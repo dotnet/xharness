@@ -262,7 +262,7 @@ internal class XUnitTestRunner : XunitTestRunnerBase
 
         FailedTests++;
         string assemblyInfo = GetAssemblyInfo(args.Message.TestAssembly);
-        var sb = new StringBuilder($"{TestStagePrefix}[FAIL]{GetThreadIdForLog()} {args.Message.TestCase.DisplayName}");
+        var sb = new StringBuilder(FormatResultLine(args.Message.TestCase.DisplayName, "FAIL", GetThreadIdForLog()));
         LogTestDetails(args.Message.Test, OnDebug, sb);
         sb.AppendLine();
         if (!string.IsNullOrEmpty(assemblyInfo))
@@ -299,7 +299,7 @@ internal class XUnitTestRunner : XunitTestRunnerBase
             TestName = args.Message.Test?.DisplayName,
             Message = sb.ToString()
         });
-        OnError($"{TestStagePrefix}[FAIL]{GetThreadIdForLog()} {args.Message.Test.DisplayName}{Environment.NewLine}{ExceptionUtility.CombineMessages(args.Message)}{Environment.NewLine}{ExceptionUtility.CombineStackTraces(args.Message)}");
+        OnError($"{FormatResultLine(args.Message.Test.DisplayName, "FAIL", GetThreadIdForLog())}{Environment.NewLine}{ExceptionUtility.CombineMessages(args.Message)}{Environment.NewLine}{ExceptionUtility.CombineStackTraces(args.Message)}");
         OnDebug(sb.ToString());
         OnTestCompleted((
             TestName: args.Message.Test.DisplayName,
